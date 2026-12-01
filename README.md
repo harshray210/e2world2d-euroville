@@ -13,6 +13,8 @@ A top-down pixel world you can run by opening `index.html`, or by pointing any s
 - **Sailable sailboats** — board wooden sailboats with E, sail on water only, hop out near shore with E
 - **E2 lookout** — an enterable lookout tower at Peaceful Lookout with a panorama of the whole E2 island
 - **Mission Board on the wall** — large board on the left wall of the Welcome Center
+- **Missions list** — a new Missions row in the player menu (tap your avatar) lists every mission, what to do, and which ones you've done; big missions still start at the Mission Board
+- **Dock Fishing** — a mini mission at the E2 Marina pier: cast, wait for the **!**, reel in, catch 5 fish. The fishing mechanic, fish, sounds and Barnaby the fisherman are ported from E2 Marina 2D
 - **Feedback fixes** — Farm Helper no longer auto-unlocks; gold coin in toasts; clothes picker says “Select Mens/Womens Clothes”; simplified wardrobe (Hats + Shades)
 
 ## Handy shortcuts
@@ -32,6 +34,7 @@ Add these to the live URL (or your local `index.html`) as `?at=…`:
 | `?at=alps` | Alpine Village |
 | `?at=eiffel-top` | Eiffel Tower Deck |
 | `?at=missions` | Welcome Center Mission Board |
+| `?at=fishing` | End of the E2 Marina pier (Dock Fishing) |
 | `?at=farm` | E2 Farm |
 
 ## Run it locally

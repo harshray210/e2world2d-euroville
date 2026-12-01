@@ -214,6 +214,25 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .inv-nm{font-size:17px;font-weight:600;line-height:1.15;opacity:.9}
 #invDesc{font-size:20px;opacity:.85;margin:16px 2px 2px;min-height:2.4em}
 #achList{display:flex;flex-direction:column;gap:10px}
+#pmMsnCount{margin-left:auto;font-size:13px;opacity:.6}
+#missionsPop{position:fixed;inset:0;background:#1e2938;display:grid;place-items:center;z-index:80}
+#missionsPop[hidden]{display:none!important}
+#missionsCard{width:100vw;width:100dvw;height:100vh;height:100dvh;overflow:auto;background:#1e2938;color:#fff;font-family:var(--ui);padding:28px max(28px,calc((100vw - 840px)/2));box-sizing:border-box}
+#missionsBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+#missionsBar b{font-size:30px}
+#missionsX{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:28px;cursor:pointer}
+#msnSum{font-size:19px;opacity:.65;margin:0 2px 8px}
+.msnNote{font-size:15px;opacity:.55;margin:-2px 2px 10px}
+.msnList{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.msnRow{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 16px}
+.msnRow.done{border-color:rgba(245,185,66,.6)}
+.msnRow.active{border-color:rgba(120,190,255,.6)}
+.msnRight{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.msnSt{font-size:15px;font-weight:700;opacity:.6;white-space:nowrap}
+.msnRow.done .msnSt{color:var(--gold);opacity:1}
+.msnRow.active .msnSt{color:#8cc8ff;opacity:1}
+.msnGo{border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:600 13px var(--ui);padding:6px 10px;cursor:pointer}
+.msnGo:hover{background:rgba(255,255,255,.2)}
 .ach{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;opacity:.45}
 .ach.got{opacity:1;border-color:rgba(245,185,66,.6)}
 .ach-ic{font-size:34px;line-height:1}
@@ -321,6 +340,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <button id="pmLogin" class="prow" type="button"><span class="pic">🔑</span><span>Log in with Discord</span></button>
   <button id="pmDrop" class="prow" type="button"><span class="pic">🎁</span><span>Airdrop</span></button>
   <button id="pmProfile" class="prow" type="button"><span class="pic">🙂</span><span>Inventory</span></button>
+  <button id="pmMissions" class="prow" type="button"><span class="pic">📜</span><span>Missions</span><span id="pmMsnCount"></span></button>
   <button id="pmLight" class="prow" type="button"><span class="pic" id="pmLightIco">☀️</span><span id="pmLightTxt">Lighting: Day</span></button>
   <a id="pmWorld" class="prow" href="/e2world/testworld/"><span class="pic">🧪</span><span>Test World</span></a>
   <div class="prow pmMusicRow"><button id="pmMute" class="pmMain" type="button"><span class="pic" id="pmMuteIco">🔊</span><span id="pmMuteTxt">Mute</span></button><button id="pmPrev" class="pmNav" type="button" aria-label="Previous song">&lt;</button><button id="pmNext" class="pmNav" type="button" aria-label="Next song">&gt;</button></div>
@@ -335,6 +355,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <p id="invDesc">Tap an item to see what it is.</p>
     <p class="pf-lab">Achievements</p>
     <div id="achList"></div>
+  </div>
+</div>
+<div id="missionsPop" hidden>
+  <div id="missionsCard">
+    <div id="missionsBar"><b>Missions</b><button id="missionsX" type="button" aria-label="Close">&times;</button></div>
+    <p id="msnSum"></p>
+    <p class="pf-lab">Mission Board</p>
+    <p class="msnNote">Start these at the Mission Board in the Welcome Center.</p>
+    <div id="msnBoardList" class="msnList"></div>
+    <p class="pf-lab">Mini missions</p>
+    <p class="msnNote">Do these anywhere on the island, any time.</p>
+    <div id="msnMiniList" class="msnList"></div>
   </div>
 </div>
 <div id="atmOv" hidden><div id="atmBox"><div id="atmHead"><img src="atm.webp" alt="">E2 BANK ATM<button id="atmX" type="button" aria-label="Close">&times;</button></div><div id="atmScr"><div class="lab">TIPPY BALANCE</div><div id="atmBal">…</div><div id="atmName">Dave</div><div id="atmSub">Game wallet · tips people send you in the game land here.</div><div id="atmTippy">Checking tippy.lol…</div></div><div id="atmBtns"><button id="atmDone" type="button">Done</button></div></div></div>
@@ -372,7 +404,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <script src="euro-fill.js?v=1"></script>
 <script src="euroville.js?v=14"></script>
 <script src="ski.js?v=1"></script>
-<script src="game.js?v=154"></script>
+<script src="fishing.js?v=1"></script>
+<script src="missions.js?v=1"></script>
+<script src="game.js?v=155"></script>
 
 <script src="mqtt.min.js?v=1"></script>
 <script src="net.js?v=59"></script>
