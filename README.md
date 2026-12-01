@@ -15,6 +15,7 @@ A top-down pixel world you can run by opening `index.html`, or by pointing any s
 - **Mission Board on the wall** — large board on the left wall of the Welcome Center
 - **Missions list** — a new Missions row in the player menu (tap your avatar) lists every mission, what to do, and which ones you've done; big missions still start at the Mission Board
 - **Dock Fishing** — a mini mission at the E2 Marina pier: cast, wait for the **!**, reel in, catch 5 fish. The fishing mechanic, fish, sounds and Barnaby the fisherman are ported from E2 Marina 2D
+- **E2 Marina rebuilt** — a proper harbour laid out after E2 Marina 2D, drawn in this game's own art: plank boardwalk, cobble harbour square with the fish shop and market stalls, an "E2 MARINA" sign over the fishing pier, two finger piers with the sailboats and speedboats moored between them, nets and a fish rack on the beach, and the marina crew (Harbor Keeper Clara, Captain Rook, Little Explorer Pip)
 - **Feedback fixes** — Farm Helper no longer auto-unlocks; gold coin in toasts; clothes picker says “Select Mens/Womens Clothes”; simplified wardrobe (Hats + Shades)
 
 ## Handy shortcuts
@@ -34,6 +35,7 @@ Add these to the live URL (or your local `index.html`) as `?at=…`:
 | `?at=alps` | Alpine Village |
 | `?at=eiffel-top` | Eiffel Tower Deck |
 | `?at=missions` | Welcome Center Mission Board |
+| `?at=marina` | Under the E2 Marina sign, looking down the fishing pier |
 | `?at=fishing` | End of the E2 Marina pier (Dock Fishing) |
 | `?at=farm` | E2 Farm |
 

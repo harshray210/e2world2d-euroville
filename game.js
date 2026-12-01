@@ -1035,6 +1035,7 @@
     }
     if (window.E2Delivery && window.E2Delivery.update) window.E2Delivery.update(dt);
     if (window.E2Fish) E2Fish.update(dt);
+    if (window.E2Marina) E2Marina.update(dt);
     if (window.E2Clothes && window.E2Clothes.updateHUD) {
       window.E2Clothes.updateHUD();
     }
@@ -1244,6 +1245,7 @@
     if (window.E2Drops) for (const d of E2Drops()) { const dw = d.w || ''; if (room ? dw === '2d:' + room.id : dw === '') list.push({ y: d.y + 8, draw: () => drawPile(d) }); }
     if (window.E2Delivery && E2Delivery.collect) E2Delivery.collect(list, g, cam);
     if (window.E2Fish) E2Fish.collect(list, g, cam);
+    if (window.E2Marina) E2Marina.collect(list, g, cam);
     if (window.E2Net) E2Net.collect(list, drawChar, g, cam);
     list.sort((a, b) => a.y - b.y); for (const o of list) { if (o.kind === 'tree') drawTreeO(o); else o.draw(); }
     if (window.E2Delivery && E2Delivery.draw) E2Delivery.draw(g, cam);
@@ -1801,6 +1803,7 @@
     else if (jumpMissions && window.E2Delivery) E2Delivery.goto('missions');
     else if (jumpFarm && window.E2Delivery) E2Delivery.goto('farm');
     else if ((at === 'fishing' || at === 'marina-dock') && window.E2Fish) { setTimeout(() => E2Fish.goto(), 100); }
+    else if (at === 'marina' && window.E2Marina) { setTimeout(() => E2Marina.goto(), 100); }
     else if (at === 'ski' && window.E2Euro) { E2Euro.goto('ski'); setTimeout(() => { if (window.E2Ski) E2Ski.open(); }, 200); }
     else if (window.E2Euro && /^(euroville|paris|rome|london|venice|alps|berlin|barcelona|pisa|dutch|windmills|station|geneva|observatory|greek|eurolight|beaches|castle|sagrada|blackforest|village|tuscany|provence|bridge|ferry-e2|ferry-euro)$/.test(at)) E2Euro.goto(at);
     else {
